@@ -1,0 +1,11 @@
+USE shopease;
+ALTER TABLE customer ADD UNIQUE (email), ADD UNIQUE (phone);
+ALTER TABLE category ADD UNIQUE (category_name);
+ALTER TABLE address ADD FOREIGN KEY (customer_id) REFERENCES customer(customer_id), ADD FOREIGN KEY (pincode) REFERENCES pincode(pincode);
+ALTER TABLE product ADD FOREIGN KEY (category_id) REFERENCES category(category_id), ADD CHECK (price > 0), ADD CHECK (stock >= 0), ALTER stock SET DEFAULT 0;
+ALTER TABLE cart_item ADD FOREIGN KEY (customer_id) REFERENCES customer(customer_id), ADD FOREIGN KEY (product_id) REFERENCES product(product_id), ADD CHECK (quantity > 0);
+ALTER TABLE orders ADD FOREIGN KEY (address_id) REFERENCES address(address_id), ALTER status SET DEFAULT 'PLACED', ADD CHECK (status IN ('PLACED','SHIPPED','DELIVERED','CANCELLED'));
+ALTER TABLE order_item ADD FOREIGN KEY (order_id) REFERENCES orders(order_id), ADD FOREIGN KEY (product_id) REFERENCES product(product_id), ADD CHECK (quantity > 0), ADD CHECK (unit_price > 0);
+ALTER TABLE payment ADD UNIQUE (order_id), ADD FOREIGN KEY (order_id) REFERENCES orders(order_id), ADD CHECK (method IN ('UPI','CARD','COD')), ADD CHECK (amount > 0), ALTER status SET DEFAULT 'PENDING';
+ALTER TABLE delivery ADD UNIQUE (order_id), ADD FOREIGN KEY (order_id) REFERENCES orders(order_id);
+SELECT TABLE_NAME, CONSTRAINT_TYPE, COUNT(*) AS total FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA='shopease' GROUP BY TABLE_NAME, CONSTRAINT_TYPE;

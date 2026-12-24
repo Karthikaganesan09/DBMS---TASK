@@ -1,0 +1,39 @@
+{
+  "product:P001": {
+    "_id": "P001",
+    "name": "Wireless Mouse",
+    "category": "Electronics",
+    "price": 499,
+    "stock": 40,
+    "attributes": {
+      "connectivity": "2.4 GHz",
+      "colour": "Black"
+    }
+  },
+  "product:P004": {
+    "_id": "P004",
+    "name": "Cotton T-Shirt",
+    "category": "Clothing",
+    "price": 399,
+    "stock": 40,
+    "attributes": {
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "fabric": "Cotton"
+    }
+  },
+  "product:P008": {
+    "_id": "P008",
+    "name": "DBMS Textbook",
+    "category": "Books",
+    "price": 450,
+    "stock": 40,
+    "attributes": {
+      "language": "English",
+      "format": "Paperback"
+    }
+  }
+}
